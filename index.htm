@@ -1,13 +1,61 @@
-<!-- Last Updated: 2026-07-18T15:13:52Z -->
+<!-- Last Updated: 2026-10-14T00:48:29Z -->
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Hyperspace — Visualizing 5D objects passing through 3D space</title>
+<title>Hyperspace — Visualizing Hyperdimensional objects passing through 3D space</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Space+Mono:wght@400;700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<!-- BEGIN MINDATTIC.COMPONENTS:BUTTON -->
+<style id="mindattic-components-button-css">
+/* MindAttic.Components - Button/button.css
+   The base MindAttic button. Opt in with class="ma-btn" on an <a> or <button>; everything scales
+   off one unit, --ma-btn-u, so a site sizes it with a single variable. Theme it by setting the
+   --ma-btn-* variables, and add anything site-specific (a lift, a glow, a grid order) in the
+   site's own CSS on top of this. */
+.ma-btn {
+  --ma-btn-u: 1rem;
+  --ma-btn-fg: #fff;
+  --ma-btn-bg: #13161b;
+  --ma-btn-border: #e5484d;
+  --ma-btn-hover-bg: #e5484d;
+  --ma-btn-hover-border: #ff6b70;
+  display: inline-block;
+  padding: calc(var(--ma-btn-u) * 0.3) calc(var(--ma-btn-u) * 0.6);
+  border: max(0.0625rem, calc(var(--ma-btn-u) * 0.12)) solid var(--ma-btn-border);
+  border-radius: calc(var(--ma-btn-u) * 0.5);
+  background: var(--ma-btn-bg);
+  color: var(--ma-btn-fg);
+  font-family: 'Outfit', system-ui, sans-serif;
+  font-size: var(--ma-btn-u);
+  font-weight: 600;
+  text-align: center;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  /* Smooth in/out interpolation between rest and hover states. */
+  transition: background-color 0.28s cubic-bezier(0.4, 0, 0.2, 1),
+              border-color 0.28s cubic-bezier(0.4, 0, 0.2, 1),
+              box-shadow 0.28s cubic-bezier(0.4, 0, 0.2, 1),
+              transform 0.28s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* The label stays --ma-btn-fg in every link state (a page's global a:hover would otherwise recolor it). */
+.ma-btn:link,
+.ma-btn:visited,
+.ma-btn:hover,
+.ma-btn:focus,
+.ma-btn:active { color: var(--ma-btn-fg); }
+
+.ma-btn:hover,
+.ma-btn:focus-visible {
+  background: var(--ma-btn-hover-bg);
+  border-color: var(--ma-btn-hover-border);
+}
+</style>
+<!-- END MINDATTIC.COMPONENTS:BUTTON -->
 <style>
   :root{
     --void:#07071A;
@@ -403,22 +451,26 @@
   #rotateHint .icon{font-size:46px; animation:rot 2s ease-in-out infinite;}
   @keyframes rot{0%,100%{transform:rotate(0)}50%{transform:rotate(90deg)}}
   @media (orientation:portrait){ body.in-gallery #rotateHint{display:flex;} }
+
+  /* "Enter the Gallery": the base button (MindAttic.Components .ma-btn) in this page's purple pill,
+     pinned top-right. It keeps one look on hover and focus, so the base's red hover is undone here. */
+  #enterGalleryBtn{position:fixed;top:16px;right:18px;z-index:100;
+    --ma-btn-u:13px;--ma-btn-fg:#06061A;--ma-btn-bg:#A78BFA;--ma-btn-hover-bg:#A78BFA;
+    font-family:'Space Mono',monospace;border:none;padding:10px 17px;border-radius:9px;font-weight:700;
+    box-shadow:0 8px 30px -8px rgba(167,139,250,.6);white-space:normal;transition:all 0s;}
 </style>
 </head>
 <body>
 
-<button id="enterGalleryBtn" onclick="HyperGallery.enter()" style="position:fixed;top:16px;right:18px;z-index:100;
-   font-family:'Space Mono',monospace;font-size:13px;border:none;cursor:pointer;color:#06061A;
-   background:#A78BFA;padding:10px 17px;border-radius:9px;font-weight:700;
-   box-shadow:0 8px 30px -8px rgba(167,139,250,.6);">Enter the Gallery →</button>
+<button id="enterGalleryBtn" class="ma-btn" onclick="HyperGallery.enter()">Enter the Gallery →</button>
 
 <!-- ============ HERO ============ -->
 <header class="hero">
   <canvas id="heroCanvas" aria-hidden="true"></canvas>
   <div class="hero-inner">
     <p class="eyebrow">A field guide to the impossible</p>
-    <h1>What a <span class="grad">5&#8209;dimensional</span> object looks like passing through our world</h1>
-    <p class="lead">A higher-dimensional object can only ever show us a slice of itself. This page builds the intuition from the ground up — then lets you cut a real five-dimensional cube against our three-dimensional space and watch the cross-section appear, morph, and vanish.</p>
+    <h1>What a <span class="grad">Hyperdimensional</span> object looks like passing through our world</h1>
+    <p class="lead">A higher-dimensional object can only ever show us a slice of itself. This page builds the intuition from the ground up — then lets you cut a real hyperdimensional cube against our three-dimensional space and watch the cross-section appear, morph, and vanish.</p>
   </div>
   <span class="scroll-cue">scroll to descend the ladder &#8595;</span>
 </header>
@@ -448,7 +500,7 @@
         </div>
       </div>
     </div>
-    <p style="margin-top:28px; max-width:64ch;">Now make the leap. We are the flat creatures. A four-dimensional object shows us a 3D solid that morphs as it slides along its one extra axis. A <strong>five-dimensional object has two extra axes</strong> — so its cross-section can change in two independent ways at once, by a motion we have no word for.</p>
+    <p style="margin-top:28px; max-width:64ch;">Now make the leap. We are the flat creatures. A four-dimensional object shows us a 3D solid that morphs as it slides along its one extra axis. A <strong>hyperdimensional object has two extra axes</strong> — so its cross-section can change in two independent ways at once, by a motion we have no word for.</p>
   </div>
 </section>
 
@@ -494,7 +546,7 @@
   <div class="wrap reveal">
     <p class="eyebrow">03 &middot; The penteract</p>
     <h2>The wireframe shadow, and its ten ways to turn</h2>
-    <p class="lead" style="margin-top:22px;">Projection is the other way to flatten a higher object: cast its entire skeleton into fewer dimensions at once. A 5D cube has 32 vertices and 80 edges, all forced to share our space — so its edges seem to pass through one another. It also has ten independent planes of rotation. Toggle them and watch the never-repeating tumble.</p>
+    <p class="lead" style="margin-top:22px;">Projection is the other way to flatten a higher object: cast its entire skeleton into fewer dimensions at once. A hyperdimensional cube has 32 vertices and 80 edges, all forced to share our space — so its edges seem to pass through one another. It also has ten independent planes of rotation. Toggle them and watch the never-repeating tumble.</p>
 
     <div class="panel">
       <div style="padding:18px 24px 18px;">
@@ -521,10 +573,10 @@
   <div class="wrap reveal">
     <p class="eyebrow">04 &middot; Field guide</p>
     <h2>What you would actually witness</h2>
-    <p class="lead" style="margin-top:22px;">If a five-dimensional object moved through the room you are in, here is the testimony you would give.</p>
+    <p class="lead" style="margin-top:22px;">If a hyperdimensional object moved through the room you are in, here is the testimony you would give.</p>
     <div class="guide">
       <div class="card"><span class="num">/ 01</span><h3>It blinks in from nowhere</h3><p>No approach, no shadow, no field. Outside our space it has exactly zero presence here, so it appears mid-air, fully formed, with no warning.</p></div>
-      <div class="card"><span class="num">/ 02</span><h3>It morphs two ways at once</h3><p>A 4D object reshapes along one hidden axis. A 5D object has two — so it can transform in a wholly different direction without moving, just by rotating in a plane you can't see.</p></div>
+      <div class="card"><span class="num">/ 02</span><h3>It morphs two ways at once</h3><p>A 4D object reshapes along one hidden axis. A hyperdimensional object has two — so it can transform in a wholly different direction without moving, just by rotating in a plane you can't see.</p></div>
       <div class="card"><span class="num">/ 03</span><h3>It passes through itself</h3><p>Its 3D shadow forces 80 edges into too little room. They appear to cross and intersect — an illusion born only of the two dimensions of context we're missing.</p></div>
       <div class="card"><span class="num">/ 04</span><h3>Knots fall open</h3><p>Five dimensions leave enough room to slip any loop free without cutting it. Grab a knotted rope by both ends and it simply unties — passing through itself as it goes.</p></div>
       <div class="card"><span class="num">/ 05</span><h3>There is no inside</h3><p>It can reach into a sealed vault, a hull, a skull, touching the contents without breaking any surface — entering through a direction that doesn't exist for us.</p></div>
@@ -539,12 +591,12 @@
   </div>
 </footer>
 
-<!-- The shapes come from the MindAttic.UiUx Hyperspace component (window.Hyperspace), pinned to a release
+<!-- The shapes come from the MindAttic.Components Hyperspace component (window.Hyperspace), pinned to a release
      tag. The second script is the development fallback: when the pinned file cannot be fetched (for example
-     the page is opened as a local file before that tag is published), load it from a sibling
-     MindAttic.UiUx checkout. -->
-<script src="https://cdn.jsdelivr.net/gh/mindattic/MindAttic.UiUx@V12/Components/Hyperspace/hyperspace.js"></script>
-<script>window.Hyperspace || document.write('<script src="../MindAttic.UiUx/Components/Hyperspace/hyperspace.js"><\/script>');</script>
+     the page is opened as a local file before that tag is published), load it from a MindAttic.Components
+     checkout next to the MindAttic.Web one. -->
+<script src="https://cdn.jsdelivr.net/gh/mindattic/MindAttic.Components@V4/web/components/Hyperspace/hyperspace.js"></script>
+<script>window.Hyperspace || document.write('<script src="../MindAttic.Components/web/components/Hyperspace/hyperspace.js"><\/script>');</script>
 
 <script>
 "use strict";
@@ -1022,10 +1074,10 @@
   <!-- start / loading -->
   <div id="start">
     <h1>The Hyperspace Gallery</h1>
-    <p class="sub">A walk-through hall of <b>100 higher-dimensional objects</b> — regular polytopes,
-       uniform polytopes, 5D prisms, curved manifolds, duoprisms, isoclinic rotations, lattices, and the
-       geometry of spacetime. Each stands in its own cage. Walk up to a plaque and read the verified
-       science.</p>
+    <p class="sub">A walk-through hall of <b>159 higher-dimensional objects</b> — regular and star polytopes,
+       uniform polytopes, 5D prisms, curved manifolds, duoprisms, isoclinic rotations, lattices, honeycombs,
+       quasicrystals and the geometry of spacetime. Each stands in its own cage. Walk up to a plaque and read
+       the verified science.</p>
     <div id="booting">
       <canvas id="spinCanvas" width="128" height="128"></canvas>
       <div class="bootlabel" id="bootLabel">Loading WebGL engine…</div>
@@ -1033,17 +1085,7 @@
       <div class="bootpct" id="bootPct">0%</div>
     </div>
     <button class="enter" id="enterBtn" hidden>Enter the gallery</button>
-    <div class="legend">
-      <span><i style="background:#A78BFA"></i> Regular 4-polytopes</span>
-      <span><i style="background:#60A5FA"></i> Uniform polytopes</span>
-      <span><i style="background:#34D399"></i> 5-cube family</span>
-      <span><i style="background:#FB7185"></i> 5D prisms &amp; products</span>
-      <span><i style="background:#2DD4BF"></i> n-cube · simplex</span>
-      <span><i style="background:#F472B6"></i> Curved manifolds</span>
-      <span><i style="background:#FCD34D"></i> Duoprisms</span>
-      <span><i style="background:#FB923C"></i> Rotations</span>
-      <span><i style="background:#86EFAC"></i> Spacetime · lattices</span>
-    </div>
+    <div class="legend" id="legend"></div>
   </div>
 
   <div id="err"><div>This gallery needs WebGL and an internet connection to load Three.js.<br>
@@ -1225,21 +1267,32 @@ function onPointerlockError() {
 window.PointerLockControls = PointerLockControls;
 </script>
 <script defer>
-/* The exhibits are the MindAttic.UiUx Hyperspace shape library (window.Hyperspace): geometry, rotation
+/* The exhibits are the MindAttic.Components Hyperspace shape library (window.Hyperspace): geometry, rotation
    planes, plaque facts, articles and references. This block is the gallery engine. Each exhibit is a
-   copy of its library record (row and col place it in the 10 x 10 hall) with gen() returning its
+   copy of its library record (row and col place it in the hall, ten to a row) with gen() returning its
    cached geometry. */
 const { rotate, projectTo3D } = Hyperspace;
 const { nCube } = Hyperspace.gen;
 const EXHIBITS = Hyperspace.shapes.map(s => Object.assign({}, s, { gen: () => Hyperspace.geometry(s.id) }));
 
+for (const f of Object.values(Hyperspace.families)) {
+  const span = document.createElement('span'), sw = document.createElement('i');
+  sw.style.background = f.color;
+  span.append(sw, ' ' + f.label);
+  document.getElementById('legend').appendChild(span);
+}
+
 /* ===== main.js ===== */
-// main.js — the gallery engine. Three.js scene, first-person controls, a 10×10
-// hall of transparent columns, frustum-only animation of each higher-dimensional
+// main.js — the gallery engine. Three.js scene, first-person controls, a hall of
+// transparent columns ten wide, frustum-only animation of each higher-dimensional
 // shape, plaque ray-picking, and the confirm-to-close article modal.
 
 
 const SPACING = 11;       // distance between columns
+const HALL_COLS = 10, HALL_ROWS = Math.ceil(EXHIBITS.length / HALL_COLS);
+const HALL_SPAN = Math.max(HALL_COLS, HALL_ROWS) + 2;   // floor/grid size in cells, one cell of margin all round
+const rowZ = row => (row - (HALL_ROWS - 1) / 2) * SPACING;
+const colX = col => (col - (HALL_COLS - 1) / 2) * SPACING;
 const TARGET_R = 1.5;        // worst-case shape radius (fits inside the cage)
 const CAGE_R = 1.75, CAGE_H = 5.2;   // cylindrical cage radius + height
 const ANIM_DIST2 = 80 * 80; // only re-project shapes within this distance (perf)
@@ -1270,6 +1323,7 @@ let modalOpen = false;
 let currentExhibit = -1;
 let inited = false, galleryActive = false, running = false;
 let breached = false, breachAlpha = 0; // containment-breach state
+let onGalleryReady = () => {};   // demo mode hooks this to start the autotour once the hall is built
 
 // ---- DOM refs ---------------------------------------------------------------
 const $ = id => document.getElementById(id);
@@ -1363,6 +1417,7 @@ async function init() {
     stopSpinner();
     bootEl.hidden = true;
     enterBtn.hidden = false;
+    onGalleryReady();
   } catch (e) {
     console.error(e);
     stopSpinner();
@@ -1383,7 +1438,7 @@ function setupRenderer() {
   scene.fog = new THREE.Fog(0x06061A, 16, 140);
 
   camera = new THREE.PerspectiveCamera(70, innerWidth / innerHeight, 0.05, 400);
-  camera.position.set(0, 1.6, -SPACING * 5 - 8);
+  camera.position.set(0, 1.6, rowZ(0) - SPACING * 2.2);
 
   controls = new PointerLockControls(camera, renderer.domElement);
   scene.add(controls.getObject());
@@ -1399,16 +1454,16 @@ function setupRenderer() {
   const key = new THREE.DirectionalLight(0xA78BFA, 0.5); key.position.set(5, 12, 2); scene.add(key);
 
   // floor
-  const floorGeo = new THREE.PlaneGeometry(SPACING * 12, SPACING * 12);
+  const floorGeo = new THREE.PlaneGeometry(SPACING * HALL_SPAN, SPACING * HALL_SPAN);
   const floorMat = new THREE.MeshStandardMaterial({ color: 0x0A0A1E, roughness: 0.9, metalness: 0.1 });
   const floor = new THREE.Mesh(floorGeo, floorMat);
   floor.rotation.x = -Math.PI / 2; floor.position.y = 0; scene.add(floor);
 
-  const grid = new THREE.GridHelper(SPACING * 12, 24, 0x2a2850, 0x16142e);
+  const grid = new THREE.GridHelper(SPACING * HALL_SPAN, HALL_SPAN * 2, 0x2a2850, 0x16142e);
   grid.position.y = 0.01; scene.add(grid);
 }
 
-// ---- build the 10×10 hall (chunked, so the loader can show real progress) -----
+// ---- build the hall (chunked, so the loader can show real progress) -----------
 async function buildWorldChunked() {
   const total = EXHIBITS.length;
   for (let i = 0; i < total; i++) {
@@ -1422,8 +1477,8 @@ async function buildWorldChunked() {
 }
 
 function buildColumn(data) {
-  const x = (data.col - 3.5) * SPACING;
-  const z = (data.row - 3.5) * SPACING;
+  const x = colX(data.col);
+  const z = rowZ(data.row);
   const group = new THREE.Group();
   group.position.set(x, 0, z);
 
@@ -1454,7 +1509,7 @@ function buildColumn(data) {
   const plaque = makePlaque(data);
   plaque.position.set(0, 1.25, -CAGE_R - 0.1);
   plaque.rotation.y = Math.PI;
-  plaque.userData.exhibitIndex = data.row * 8 + data.col;
+  plaque.userData.exhibitIndex = data.index;
   group.add(plaque);
   plaqueMeshes.push(plaque);
 
@@ -1540,7 +1595,7 @@ function ensureBuilt(rt) {
   // THAT to TARGET_R. Since horizontal (x,z) and vertical (y) reach are both ≤ the 3D
   // radius, this guarantees the shape never pokes through the cage on any axis.
   const maxR = Hyperspace.extent(rt.data.id);
-  rt.invScale = maxR > 1e-6 ? TARGET_R / maxR : 1;
+  rt.invScale = maxR > 0 ? TARGET_R / maxR : 1;
 
   const positions = new Float32Array(rt.edgeList.length * 2 * 3);
   const g = new THREE.BufferGeometry();
@@ -1573,6 +1628,7 @@ function animate() {
   const t = clock.elapsedTime;
 
   if (mode === 'fps') updateMovement(dt);
+  else if (mode === 'tour') Autotour.update(t);
 
   // build frustum from current camera
   camera.updateMatrixWorld();
@@ -1676,7 +1732,7 @@ function updateMovement(dt) {
 
   const o = controls.getObject();
   o.position.y = 1.6;
-  const lim = SPACING * 7.2;
+  const lim = SPACING * (HALL_SPAN / 2 + 1.2);
   o.position.x = Math.max(-lim, Math.min(lim, o.position.x));
   o.position.z = Math.max(-lim, Math.min(lim, o.position.z));
 }
@@ -1861,6 +1917,185 @@ function closeModal() {
   // we're inside a click handler (valid gesture), so try to drop back into first-person
   try { controls.lock(); } catch (_) {}
 }
+
+// ===== Autotour: a visitor walking the gallery, for MindAttic.Media.Capture demo mode =====
+// This is not a camera crane — it is what a person actually does here: walk at eye
+// height from one cage to a nearby one, stop, look at the shape and the plaque, read
+// some of them, occasionally step sideways to see a piece from another angle, move on.
+// Position and gaze are pure functions of each shot's own progress (0..1), eased, never
+// damped or noise-driven, so the motion holds still and reads cleanly on camera. What's
+// different every run is the *route* — which exhibits, which order, who gets read,
+// chosen fresh every time the walker runs out of plan — so no two recordings match.
+const Autotour = (function () {
+  let shots = [], shotIndex = 0, shotStartT = 0, active = false;
+  const tmpMat = new THREE.Matrix4();
+  const EYE_Y = 1.6;        // exactly the real player's eye height — no floating, no craning up
+  const WALK_SPEED = 3.2;   // units/s: a deliberate, watchable walking pace
+
+  function easeInOutCubic(u) { return u < 0.5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2; }
+  function rand(min, max) { return min + Math.random() * (max - min); }
+  function pick(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
+  function vec(x, y, z) { return new THREE.Vector3(x, y, z); }
+  function lookPoint(rt) { return vec(rt.center2d.x, 1.9, rt.center2d.z); }   // between plaque and shape
+  function standPoint(rt) { return vec(rt.center2d.x, EYE_Y, rt.center2d.z - CAGE_R - rand(2.2, 3.0)); }
+  function aim(pos, look) {
+    camera.position.copy(pos);
+    tmpMat.lookAt(pos, look, camera.up);
+    camera.quaternion.setFromRotationMatrix(tmpMat);
+  }
+  function neighborsOf(rt, visited) {
+    return exhibits.filter(o => o !== rt && !visited.has(o) &&
+      Math.abs(o.data.row - rt.data.row) <= 1 && Math.abs(o.data.col - rt.data.col) <= 1);
+  }
+
+  // Walk from one spot to the next at a steady human pace, looking toward whatever is
+  // being approached the whole way — exactly how a person actually crosses a room.
+  // A very slight natural waver in the path; nothing like a sweeping arc.
+  function walkShot(fromVec, toVec, lookVec) {
+    const dist = fromVec.distanceTo(toVec);
+    const duration = Math.max(1.6, dist / WALK_SPEED);
+    const mid = fromVec.clone().lerp(toVec, 0.5);
+    const perp = vec(-(toVec.z - fromVec.z), 0, toVec.x - fromVec.x).normalize().multiplyScalar(rand(-0.6, 0.6));
+    mid.add(perp);
+    mid.y = EYE_Y;
+    const curve = new THREE.CatmullRomCurve3([fromVec, mid, toVec]);
+    return {
+      duration,
+      run(u) {
+        const pos = curve.getPoint(easeInOutCubic(u));
+        pos.y = EYE_Y;
+        aim(pos, lookVec);
+      },
+    };
+  }
+
+  // Stand in front of an exhibit and look at it — the "visitor reading a plaque" beat.
+  // Sometimes opens the article partway through, the way actually clicking it would,
+  // and closes it again before moving on.
+  function readShot(rt, duration, openArticle) {
+    const pos = standPoint(rt);
+    const look = lookPoint(rt);
+    const openAt = duration * rand(0.3, 0.45), closeAt = duration * rand(0.75, 0.9);
+    let opened = false, closed = false;
+    return {
+      duration,
+      run(u, elapsed) {
+        aim(pos, look);
+        if (!openArticle) return;
+        if (!opened && elapsed >= openAt) { opened = true; openModal(rt.data.index); }
+        if (opened && !closed && elapsed >= closeAt) { closed = true; closeModalForTour(); }
+      },
+    };
+  }
+
+  // A couple of sideways steps while still facing the exhibit — sizing it up from a
+  // slightly different angle, the way a person actually strafes to peek around
+  // something. Not a camera orbiting it.
+  function strafeShot(rt, duration) {
+    const base = standPoint(rt);
+    const side = pick([-1, 1]) * rand(1.1, 1.8);
+    const look = lookPoint(rt);
+    return {
+      duration,
+      run(u) { aim(vec(base.x + side * Math.sin(u * Math.PI), EYE_Y, base.z), look); },
+    };
+  }
+
+  // Like closeModal(), but never requests pointer lock — the tour is never locked.
+  function closeModalForTour() {
+    confirmEl.classList.remove('show');
+    modalEl.classList.remove('show');
+    modalOpen = false;
+    currentExhibit = -1;
+  }
+
+  // A different walk through the hall every time: start where the camera actually is,
+  // then wander to nearby exhibits (occasionally a longer walk to a fresh area once the
+  // neighborhood is explored), stopping to look — and often read — at most of them.
+  function buildRoute(fromPos) {
+    const route = [];
+    const visited = new Set();
+    let current = exhibits.reduce((best, rt) => {
+      const d = standPoint(rt).distanceTo(fromPos);
+      return (!best || d < best.d) ? { rt, d } : best;
+    }, null).rt;
+    let pos = fromPos;
+    const stops = Math.floor(rand(10, 16));
+    for (let i = 0; i < stops; i++) {
+      visited.add(current);
+      const stand = standPoint(current), look = lookPoint(current);
+      route.push(walkShot(pos, stand, look));
+      const behavior = Math.random();
+      if (behavior < 0.15) {
+        route.push(readShot(current, rand(1.5, 2.5), false));             // a brief glance in passing
+      } else if (behavior < 0.45) {
+        route.push(readShot(current, rand(4, 6.5), true));                // stop and actually read it
+        if (Math.random() < 0.4) route.push(strafeShot(current, rand(2.5, 3.5)));
+      } else {
+        route.push(readShot(current, rand(3, 5), false));                 // stop and look, don't open it
+      }
+      pos = stand;
+      const near = neighborsOf(current, visited);
+      current = (near.length && Math.random() < 0.8) ? pick(near) : (pick(exhibits.filter(o => !visited.has(o))) || pick(exhibits));
+    }
+    return route;
+  }
+
+  function start() {
+    mode = 'tour';
+    startEl.classList.add('hide');
+    hideMenu();
+    crossEl.classList.remove('show');
+    if (touchUIEl) touchUIEl.classList.remove('show');
+    hudName.textContent = '';
+    shots = buildRoute(vec(0, EYE_Y, rowZ(0) - SPACING * 2.2));   // the real spawn point
+    shotIndex = 0;
+    shotStartT = clock.elapsedTime;
+    active = true;
+  }
+
+  function update(t) {
+    if (!active) return;
+    // Accumulate shotStartT by whole elapsed shots rather than resetting it to "now": if a
+    // slow frame lets real time run past more than one shot's duration, this walks through
+    // them in order (skipping a beat's visuals, never its position), so the camera is always
+    // exactly where that much walking time puts it — never a position jump.
+    while (t - shotStartT >= shots[shotIndex].duration) {
+      shotStartT += shots[shotIndex].duration;
+      shotIndex++;
+      if (shotIndex >= shots.length) { shots = buildRoute(camera.position.clone()); shotIndex = 0; }   // keep walking from here, no teleport
+    }
+    const elapsed = t - shotStartT;
+    shots[shotIndex].run(Math.min(1, elapsed / shots[shotIndex].duration), elapsed);
+  }
+
+  return { start, update };
+})();
+
+// Capture demo mode: walk the gallery like a visitor, differently every time.
+(function () {
+  function forced() { return /(?:^|[?&])demo=1(?:&|$)/.test(location.search); }
+  function armed(go) {
+    if (forced()) { go(); return; }
+    var bridge = window.mindattic && window.mindattic.capture;
+    if (!bridge || typeof bridge.status !== 'function') return;
+    // `recording` is the StartRecording/StopRecording on-demand clip toggle, not whether
+    // `-capture video` is actually filming the session — that's `tapeRunning`. The capture
+    // engine also starts asynchronously (window must appear, then hardware encoder probing),
+    // so poll instead of checking once, or a slow-starting recorder means the demo never runs.
+    var tries = 0;
+    (function poll() {
+      bridge.status().then(function (s) {
+        if (s && (s.tapeRunning || s.recording)) { go(); return; }
+        if (++tries < 40) setTimeout(poll, 500);
+      }).catch(function () { if (++tries < 40) setTimeout(poll, 500); });
+    })();
+  }
+  armed(function () {
+    onGalleryReady = function () { Autotour.start(); };
+    setTimeout(function () { HyperGallery.enter(); }, 1800);
+  });
+})();
 
 </script>
 </body>
