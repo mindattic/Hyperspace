@@ -77,18 +77,16 @@ and project with `Hyperspace.projectDown`. To change a shape, its facts or its a
 
 ## Deployment
 
-The live page is still deployed from the `Hyperspace` folder of [MindAttic.Web](https://github.com/mindattic/MindAttic.Web/tree/main/Hyperspace), not from this repo; the steps below describe that copy.
-
 The page is published at [mindattic.com/hyperspace](https://mindattic.com/hyperspace/). `index.htm` is the whole site; there is no build step. It pins the shape library to the release tag the linked deploy sets.
 
-Hyperspace is a member of MindAttic.Deploy's permanently linked group `mindattic-web` (the MindAttic.Components package, plus ryandebraal.com, mindatticcares.com, Hyperspace and mindattic.com in the MindAttic.Web repo). Deploy it with:
+Hyperspace is a member of MindAttic.Deploy's permanently linked group `mindattic-web` (the MindAttic.Components package, plus ryandebraal.com, mindatticcares.com, Hyperspace and mindattic.com, each in its own repo). Deploy it with:
 
 ```powershell
 cd D:\Projects\MindAttic\MindAttic.Deploy
 npm run deploy -- --site hyperspace
 ```
 
-That deploys every site in the group: it pins the next MindAttic.Components tag in every site page, runs each site's `build-sites.ps1 -Tag` hook, stamps the pages, commits `Pin MindAttic.Components V<n>` in MindAttic.Web, tags MindAttic.Components, pushes both, checks every asset is live on jsDelivr at that tag, then FTPS-uploads ryandebraal.com, mindatticcares.com, this page (`index.htm` to `/mindattic.com/hyperspace/`) and mindattic.com. `--dry-run` previews; `--no-link` deploys this page alone.
+That deploys every site in the group: it pins the next MindAttic.Components tag in every site page, runs each site's `build-sites.ps1 -Tag` hook, stamps the pages, commits `Pin MindAttic.Components V<n>` in each site's repo, tags MindAttic.Components, pushes them all, checks every asset is live on jsDelivr at that tag, then FTPS-uploads ryandebraal.com, mindatticcares.com, this page (`index.htm` to `/mindattic.com/hyperspace/`) and mindattic.com. `--dry-run` previews; `--no-link` deploys this page alone.
 
 ## Documentation
 
@@ -100,4 +98,4 @@ That deploys every site in the group: it pins the next MindAttic.Components tag 
 
 This repo has no LICENSE file. All rights reserved.
 
-Part of [MindAttic](https://mindattic.com) — see more projects at [github.com/mindattic](https://github.com/mindattic). Related sites: [mindattic.com](https://github.com/mindattic/MindAttic.Web/tree/main/mindattic.com), [ryandebraal.com](https://github.com/mindattic/MindAttic.Web/tree/main/ryandebraal.com) and [mindatticcares.com](https://github.com/mindattic/MindAttic.Web/tree/main/mindatticcares.com); its shapes come from [MindAttic.Components](https://github.com/mindattic/MindAttic.Components).
+Part of [MindAttic](https://mindattic.com) — see more projects at [github.com/mindattic](https://github.com/mindattic). Related sites: [mindattic.com](https://github.com/mindattic/mindattic.com), [ryandebraal.com](https://github.com/mindattic/ryandebraal.com) and [mindatticcares.com](https://github.com/mindattic/mindatticcares.com); its shapes come from [MindAttic.Components](https://github.com/mindattic/MindAttic.Components).
