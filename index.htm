@@ -314,8 +314,8 @@
 
   #start{position:fixed; inset:0; z-index:40; display:flex; flex-direction:column;
     align-items:center; justify-content:center; text-align:center; padding:32px;
-    background:radial-gradient(120% 120% at 50% 35%, #0B0B26 0%, #050514 100%); transition:opacity .5s ease;}
-  #start.hide{opacity:0; pointer-events:none;}
+    background:radial-gradient(120% 120% at 50% 35%, #0B0B26 0%, #050514 100%); transition:opacity .5s ease, visibility .5s;}
+  #start.hide{opacity:0; visibility:hidden; pointer-events:none;}
   #start h1{font-family:var(--display); font-weight:700; font-size:clamp(34px,6vw,64px);
     margin:0 0 6px; letter-spacing:-.02em;
     background:linear-gradient(100deg,var(--d3),var(--d4) 45%,var(--d5));
@@ -326,6 +326,11 @@
     transition:transform .15s, box-shadow .15s;}
   #start .enter:hover{transform:translateY(-2px); box-shadow:0 12px 40px -8px rgba(167,139,250,.6);}
   #start .enter[hidden]{display:none;}
+  .backBtn{font-family:var(--mono); font-size:13px; color:var(--text-2); background:transparent; cursor:pointer;
+    border:1px solid var(--line); border-radius:9px; padding:10px 17px;}
+  .backBtn:hover, .backBtn:focus-visible{color:var(--g-text); border-color:var(--d4);}
+  #start .backBtn{position:absolute; top:16px; right:18px;}
+  #err .backBtn{margin-top:22px;}
   #booting{display:flex; flex-direction:column; align-items:center; gap:10px; min-height:54px;}
   #booting[hidden]{display:none;}
   #spinCanvas{width:168px; height:168px; filter:drop-shadow(0 0 12px rgba(167,139,250,.4));}
@@ -1439,6 +1444,7 @@ const HX = (function () {
 
   <!-- start / loading -->
   <div id="start">
+    <button class="backBtn" onclick="HyperGallery.quit()">← Back to the page</button>
     <h1>The Hyperspace Gallery</h1>
     <p class="sub">A walk-through hall of <b>159 higher-dimensional objects</b> — regular and star polytopes,
        uniform polytopes, 5D prisms, curved manifolds, duoprisms, isoclinic rotations, lattices, honeycombs,
@@ -1455,7 +1461,8 @@ const HX = (function () {
   </div>
 
   <div id="err"><div>This gallery needs WebGL 2 and an internet connection to load Babylon.js.<br>
-    Please open it in a modern browser while online.</div></div>
+    Please open it in a modern browser while online.<br>
+    <button class="backBtn" onclick="HyperGallery.quit()">← Back to the page</button></div></div>
 
   <!-- mobile touch controls -->
   <div id="touchUI">
@@ -1640,6 +1647,11 @@ function quitGallery() {
   document.body.classList.remove('in-gallery');
   HX.wake();
 }
+
+// Esc leaves the loading, start and error screens (once inside, it opens the menu instead)
+addEventListener('keydown', e => {
+  if (e.key === 'Escape' && galleryActive && (errEl.classList.contains('show') || !startEl.classList.contains('hide'))) quitGallery();
+});
 
 async function init() {
   const stopSpinner = startBootSpinner();
