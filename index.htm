@@ -1342,6 +1342,7 @@ const HX = (function () {
         else if(fb===0 && !cut.some(c=>Math.hypot(c[0]-q[0],c[1]-q[2])<1e-6)) cut.push([q[0],q[2]]);
       }
       const cx=cut.reduce((s,p)=>s+p[0],0)/(cut.length||1), cz=cut.reduce((s,p)=>s+p[1],0)/(cut.length||1);
+      if(cut.every(p=>Math.hypot(p[0]-cx,p[1]-cz)<1e-6)) cut.length=0;      // only a corner touches
       cut.sort((A,B)=>Math.atan2(A[1]-cz,A[0]-cx)-Math.atan2(B[1]-cz,B[0]-cx));
       return {y,cut};
     }
