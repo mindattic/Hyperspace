@@ -2054,7 +2054,7 @@ function animate(now) {
   const raw = Math.max(0, (now - lastNow) / 1000), dt = Math.min(raw, 0.05); lastNow = now;
   elapsed += raw; frameNo++;
 
-  if (mode === 'fps') updateMovement(dt);
+  if (mode === 'fps' && !modalOpen) updateMovement(dt);      // the arrow keys scroll an open article
   else if (mode === 'tour') Autotour.update(elapsed);
   camera.rotation.set(pitch, yaw, 0);
 
@@ -2325,7 +2325,7 @@ function openModal(idx) {
   if (!d) return;
   modalOpen = true;
   if (locked) document.exitPointerLock();
-  releaseKeys();
+  releaseKeys(); velocity.x = velocity.z = 0;
   pauseEl.classList.remove('show');
   touchUIEl.classList.remove('show');
   menuFabEl.classList.remove('show');
