@@ -2097,11 +2097,13 @@ function animate(now) {
   updatePlaques(dt);
   updateBreach(p, dt);
   scene.render();
-  if (raw < 0.25) governor(raw);
+  // one long frame is a hitch or a tab switch; several in a row are a slow machine
+  quality.long = raw < 0.25 ? 0 : quality.long + 1;
+  if (!quality.long || quality.long > 2) governor(raw);
 }
 
 // ---- keep it smooth on slower machines: drop resolution first, then the reflections ---------
-const quality = { level: 0, mirror: true, sum: 0, n: 0 };
+const quality = { level: 0, mirror: true, sum: 0, n: 0, long: 0 };
 const LEVELS = [[1, true], [0.8, true], [0.8, false], [0.6, false], [0.45, false]];
 function setQuality(level) {
   quality.level = level; const [scale, reflect] = LEVELS[level];
